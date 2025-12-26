@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohan Meshram | Portfolio</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Particle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body {
+      background: #020617;
+      color: #e5e7eb;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    header {
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1f2933;
+      background: rgba(2,6,23,0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 { font-size: 24px; font-weight: 800; color: #38bdf8; }
+
+    nav { display: flex; gap: 18px; }
+
+    nav a {
+      text-decoration: none;
+      color: #e5e7eb;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: #38bdf8; }
+
+    .menu-toggle { display: none; font-size: 22px; cursor: pointer; }
+
+    section {
+      display: none;
+      padding: 60px 10%;
+      animation: slideFade 0.5s ease;
+    }
+
+    section.active { display: block; }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { font-size: 34px; margin-bottom: 20px; color: #38bdf8; }
+
+    .card {
+      background: rgba(15,23,42,0.85);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 0 30px rgba(56,189,248,0.08);
+      margin-bottom: 30px;
+    }
+
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: #020617;
+      border: 3px dashed #38bdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: #38bdf8;
+      font-size: 14px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 0 15px rgba(56,189,248,0.15);
+    }
+
+    .resume-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 22px;
+      border-radius: 30px;
+      background: #38bdf8;
+      color: #020617;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid #1f2933;
+      font-size: 14px;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(2,6,23,0.95);
+        position: absolute;
+        top: 65px;
+        right: 20px;
+        padding: 20px;
+        border-radius: 12px;
+      }
+      nav.show { display: flex; }
+      .menu-toggle { display: block; }
+      section { padding: 40px 7%; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<header>
+  <h1>Rohan Meshram</h1>
+  <div class="menu-toggle" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+  <nav id="navMenu">
+    <a onclick="showTab('personal')">Personal</a>
+    <a onclick="showTab('education')">Education</a>
+    <a onclick="showTab('experience')">Experience</a>
+    <a onclick="showTab('skills')">Skills</a>
+    <a onclick="showTab('projects')">Projects</a>
+    <a onclick="showTab('presence')">Digital Presence</a>
+    <a onclick="showTab('contact')">Contact</a>
+  </nav>
+</header>
+
+<!-- SECTIONS -->
+<section id="personal" class="active">
+  <h2>Personal Details</h2>
+  <div class="card">
+    <div class="profile-img">Add Your Photo</div>
+    <p><strong>Name:</strong> Rohan Meshram</p>
+    <p><strong>Role:</strong> E‑commerce Executive | Marketplace Specialist</p>
+    <a class="resume-btn" href="resume.pdf" download>Download Resume</a>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card">Add your education details here.</div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="card">Add your work experience here.</div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="card">Add your skills and tools here.</div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="card">Add your projects and case studies here.</div>
+</section>
+
+<section id="presence">
+  <h2>Digital Presence</h2>
+  <div class="card">
+    <div class="gallery">
+      <img loading="lazy" src="image1.jpg" alt="LinkedIn" />
+      <img loading="lazy" src="image2.jpg" alt="Dashboard" />
+      <img loading="lazy" src="image3.jpg" alt="Portfolio" />
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="card">Add contact form or details here.</div>
+</section>
+
+<footer>© 2025 Rohan Meshram | Interactive Portfolio</footer>
+
+<script>
+  function showTab(id) {
+    const target = document.getElementById(id);
+    if (!target) return; // safety guard
+
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    target.classList.add('active');
+
+    const nav = document.getElementById('navMenu');
+    if (nav) nav.classList.remove('show');
+  }
+
+  function toggleMenu() {
+    const nav = document.getElementById('navMenu');
+    if (nav) nav.classList.toggle('show');
+  }
+
+  particlesJS('particles-js', {
+    particles: {
+      number: { value: 60 },
+      size: { value: 3 },
+      move: { speed: 1 },
+      line_linked: { enable: true, opacity: 0.1 },
+      color: { value: '#38bdf8' }
+    }
+  });
+</script>
+
+</body>
+</html>
