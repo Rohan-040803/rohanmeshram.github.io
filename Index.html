@@ -14,20 +14,9 @@
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background: #020617; color: #e5e7eb; min-height: 100vh; overflow-x: hidden; }
 
-    body {
-      background: #020617;
-      color: #e5e7eb;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    #particles-js {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-    }
+    #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; }
 
     header {
       padding: 20px 30px;
@@ -43,100 +32,43 @@
     }
 
     header h1 { font-size: 24px; font-weight: 800; color: #38bdf8; }
-
     nav { display: flex; gap: 18px; }
-
-    nav a {
-      text-decoration: none;
-      color: #e5e7eb;
-      font-weight: 500;
-      cursor: pointer;
-      transition: color 0.3s;
-    }
-
+    nav a { color: #e5e7eb; cursor: pointer; text-decoration: none; font-weight: 500; }
     nav a:hover { color: #38bdf8; }
-
     .menu-toggle { display: none; font-size: 22px; cursor: pointer; }
 
-    section {
-      display: none;
-      padding: 60px 10%;
-      animation: slideFade 0.5s ease;
-    }
-
+    section { display: none; padding: 60px 10%; animation: fade 0.5s ease; }
     section.active { display: block; }
 
-    @keyframes slideFade {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fade { from {opacity:0; transform:translateY(15px);} to {opacity:1; transform:none;} }
 
     h2 { font-size: 34px; margin-bottom: 20px; color: #38bdf8; }
 
-    .card {
-      background: rgba(15,23,42,0.85);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 0 30px rgba(56,189,248,0.08);
-      margin-bottom: 30px;
-    }
+    .card { background: rgba(15,23,42,0.85); border-radius: 16px; padding: 30px; margin-bottom: 30px; }
 
     .profile-img {
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: #020617;
-      border: 3px dashed #38bdf8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 20px;
-      color: #38bdf8;
-      font-size: 14px;
+      width: 160px; height: 160px; border-radius: 50%; border: 3px dashed #38bdf8;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #38bdf8;
     }
 
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 10px; }
 
-    .gallery img {
-      width: 100%;
-      border-radius: 14px;
-      box-shadow: 0 0 15px rgba(56,189,248,0.15);
-    }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 20px; }
+    .gallery img { width: 100%; border-radius: 14px; box-shadow: 0 0 15px rgba(56,189,248,0.2); }
 
     .resume-btn {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 12px 22px;
-      border-radius: 30px;
-      background: #38bdf8;
-      color: #020617;
-      font-weight: 600;
-      text-decoration: none;
+      display: inline-block; margin-top: 15px; padding: 12px 22px; border-radius: 30px;
+      background: #38bdf8; color: #020617; font-weight: 600; text-decoration: none;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      border-top: 1px solid #1f2933;
-      font-size: 14px;
-      color: #9ca3af;
-    }
+    .socials a { font-size: 26px; margin-right: 18px; color: #e5e7eb; }
+    .socials a:hover { color: #38bdf8; }
+
+    footer { text-align: center; padding: 20px; border-top: 1px solid #1f2933; color: #9ca3af; }
 
     @media (max-width: 768px) {
-      nav {
-        display: none;
-        flex-direction: column;
-        background: rgba(2,6,23,0.95);
-        position: absolute;
-        top: 65px;
-        right: 20px;
-        padding: 20px;
-        border-radius: 12px;
-      }
+      nav { display: none; flex-direction: column; background: rgba(2,6,23,0.95); position: absolute; top: 65px; right: 20px; padding: 20px; border-radius: 12px; }
       nav.show { display: flex; }
       .menu-toggle { display: block; }
       section { padding: 40px 7%; }
@@ -155,69 +87,119 @@
     <a onclick="showTab('education')">Education</a>
     <a onclick="showTab('experience')">Experience</a>
     <a onclick="showTab('skills')">Skills</a>
-    <a onclick="showTab('projects')">Projects</a>
     <a onclick="showTab('presence')">Digital Presence</a>
     <a onclick="showTab('contact')">Contact</a>
   </nav>
 </header>
 
-<!-- SECTIONS -->
+<!-- PERSONAL -->
 <section id="personal" class="active">
   <h2>Personal Details</h2>
   <div class="card">
-    <div class="profile-img">Add Your Photo</div>
-    <p><strong>Name:</strong> Rohan Meshram</p>
-    <p><strong>Role:</strong> E‑commerce Executive | Marketplace Specialist</p>
+    <div class="profile-img">Add Profile Photo</div>
+    <p><strong>Name:</strong> Rohan Yogesh Meshram</p>
+    <p><strong>Location:</strong> Gondia, Maharashtra, India</p>
+    <p><strong>Current Role:</strong> E-commerce Executive</p>
+    <p><strong>Summary:</strong><br>
+      Performance-driven E-commerce Executive with hands-on experience managing and optimizing seller accounts on Amazon, Walmart, and eBay. Skilled in product listing optimization, marketplace compliance, SEO-based keyword research, competitor analysis, and operational reporting. Focused on driving organic sales growth through data-driven decisions without paid advertising.
+    </p>
     <a class="resume-btn" href="resume.pdf" download>Download Resume</a>
   </div>
 </section>
 
+<!-- EDUCATION -->
 <section id="education">
-  <h2>Education</h2>
-  <div class="card">Add your education details here.</div>
+  <h2>Educational Background</h2>
+  <div class="card">
+    <ul>
+      <li><strong>MBA – Business Administration & Analytics</strong><br>
+        PCET's S.B. Patil Institute of Management, Pune<br>
+        <em>September 2025 – May 2027</em>
+      </li>
+      <li><strong>Diploma – Computer Engineering</strong><br>
+        Maharashtra State Board of Technical Education (MSBTE)<br>
+        <em>July 2023 – May 2025</em>
+      </li>
+      <li><strong>Bachelor of Commerce (B.Com)</strong><br>
+        Yashwantrao Chavan Maharashtra Open University (YCMOU)<br>
+        <em>July 2021 – June 2024</em>
+      </li>
+      <li><strong>12th – Science</strong><br>
+        Jawahar Navodaya Vidyalaya, Gondia<br>
+        <em>2014 – 2021</em>
+      </li>
+    </ul>
+  </div>
 </section>
 
+<!-- EXPERIENCE -->
 <section id="experience">
-  <h2>Experience</h2>
-  <div class="card">Add your work experience here.</div>
+  <h2>Work Experience</h2>
+  <div class="card">
+    <h3>OOS Solutions – Gondia, Maharashtra</h3>
+    <p><em>E-commerce Executive | October 2024 – August 2025</em></p>
+    <ul>
+      <li>Managed and optimized client seller accounts on Amazon and Walmart US marketplaces</li>
+      <li>Created and optimized product listings with marketplace-specific SEO strategies</li>
+      <li>Ensured catalog accuracy, compliance, and error resolution</li>
+      <li>Conducted competitor analysis and keyword research for organic ranking improvement</li>
+      <li>Handled operational reporting using Excel and Google Sheets</li>
+      <li>Performed manual web scraping for lead generation and market insights</li>
+      <li>Coordinated with internal teams and clients to improve listing performance</li>
+    </ul>
+  </div>
 </section>
 
+<!-- SKILLS -->
 <section id="skills">
-  <h2>Skills</h2>
-  <div class="card">Add your skills and tools here.</div>
+  <h2>Skills & Expertise</h2>
+  <div class="card">
+    <ul>
+      <li><strong>Marketplaces:</strong> Amazon Seller Central, Walmart Seller Center, eBay</li>
+      <li><strong>Listing Optimization:</strong> SEO keywords, titles, bullets, compliance</li>
+      <li><strong>Data & Tools:</strong> MS Excel, Google Sheets, reporting dashboards</li>
+      <li><strong>Operations:</strong> Catalog management, order & inventory coordination</li>
+      <li><strong>Lead Generation:</strong> Manual web scraping, B2B data collection</li>
+    </ul>
+  </div>
 </section>
 
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="card">Add your projects and case studies here.</div>
-</section>
-
+<!-- DIGITAL PRESENCE -->
 <section id="presence">
   <h2>Digital Presence</h2>
   <div class="card">
+    <p>Add custom screenshots of your LinkedIn profile and online work below:</p>
     <div class="gallery">
-      <img loading="lazy" src="image1.jpg" alt="LinkedIn" />
-      <img loading="lazy" src="image2.jpg" alt="Dashboard" />
-      <img loading="lazy" src="image3.jpg" alt="Portfolio" />
+      <img loading="lazy" src="linkedin-1.jpg" alt="LinkedIn Profile Overview" />
+      <img loading="lazy" src="linkedin-2.jpg" alt="LinkedIn Experience Section" />
+      <img loading="lazy" src="linkedin-3.jpg" alt="LinkedIn Skills & Activity" />
     </div>
   </div>
 </section>
 
+<!-- CONTACT -->
 <section id="contact">
-  <h2>Contact</h2>
-  <div class="card">Add contact form or details here.</div>
+  <h2>Contact Details</h2>
+  <div class="card">
+    <p><strong>Phone:</strong> +91 83293 63096</p>
+    <p><strong>Email:</strong> rohanmeshram278@gmail.com</p>
+    <p><strong>Location:</strong> Gondia, Maharashtra, India</p>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/rohan-meshram-6693261a6" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="#"><i class="fab fa-github"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
 </section>
 
-<footer>© 2025 Rohan Meshram | Interactive Portfolio</footer>
+<footer>© 2025 Rohan Meshram | Professional Portfolio</footer>
 
 <script>
   function showTab(id) {
     const target = document.getElementById(id);
-    if (!target) return; // safety guard
-
+    if (!target) return;
     document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
     target.classList.add('active');
-
     const nav = document.getElementById('navMenu');
     if (nav) nav.classList.remove('show');
   }
